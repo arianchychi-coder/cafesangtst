@@ -1,0 +1,633 @@
+
+/* =========================================
+   ABOUT US DESCRIPTION
+   Fully Responsive - Optimized
+========================================= */
+
+.aboutusdessc_page {
+    width: 100%;
+    min-height: 50vh;
+    background: #000;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+}
+
+.aboutusdesc_hero {
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.aboutusdesc-container {
+    width: 100%;
+    max-width: 1230px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   MAIN BANNER
+========================================= */
+
+.aboutusdesc_baner {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding: 30px 25px;
+    background: #fbf5eb;
+    border-radius: 22px;
+    overflow: hidden;
+    box-sizing: border-box;
+    gap: 25px;
+}
+
+/* =========================================
+   DECORATIVE BACKGROUND
+========================================= */
+
+.aboutusdesc_baner::after {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: -70px;
+    width: 220px;
+    height: 350px;
+    pointer-events: none;
+    opacity: 0.35;
+    background:
+        repeating-radial-gradient(
+            ellipse at 100% 0%,
+            transparent 0,
+            transparent 17px,
+            #ddc9a8 18px,
+            transparent 19px,
+            transparent 29px
+        );
+}
+
+/* =========================================
+   RIGHT CONTENT
+========================================= */
+
+.aboutusdesc-rigth-baner {
+    position: relative;
+    z-index: 1;
+    width: 55%;
+    min-width: 0;
+    padding: 15px 25px 15px 15px;
+    box-sizing: border-box;
+    text-align: right;
+}
+
+/* Section Heading */
+
+.aboutusdesc-rigth-baner h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 8px;
+    color: #a77e3c;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.aboutusdesc-rigth-baner h2::before,
+.aboutusdesc-rigth-baner h2::after {
+    content: "";
+    width: 45px;
+    height: 2px;
+    flex-shrink: 0;
+    background: #d5b77d;
+}
+
+/* Main Title */
+
+.aboutusdesc-name {
+    display: block;
+    color: #171412;
+    font-size: 31px;
+    font-weight: 900;
+    line-height: 1.6;
+    margin: 0 0 15px;
+    text-align: center;
+    padding-bottom: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DESCRIPTION CONTENT
+========================================= */
+
+.aboutusdesc-rigth-info {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.aboutusdesc-line {
+    flex-shrink: 0;
+    width: 4px;
+    background: #d0a84e;
+    border-radius: 10px;
+}
+
+.aboutusdesc-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.aboutusdesc-details p {
+    position: relative;
+    margin: 0;
+    padding-right: 18px;
+    color: #49433c;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.aboutusdesc-details p::before {
+    content: "";
+    position: absolute;
+    right: -0.5rem;
+    top: 10px;
+    width: 10px;
+    height: 10px;
+    background: #c69c42;
+    border-radius: 50%;
+}
+
+/* =========================================
+   LEFT IMAGE
+========================================= */
+
+.aboutusdesc-left-baner {
+    position: relative;
+    width: 45%;
+    height: 300px;
+    min-width: 0;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.aboutusdesc-left-baner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 25%;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        86% 100%,
+        0 100%
+    );
+    transition: transform 0.6s ease;
+}
+
+.aboutusdesc-left-baner:hover img {
+    transform: scale(1.04);
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+
+    .aboutusdessc_page {
+        padding: 55px 40px;
+    }
+
+    .aboutusdesc-container {
+        max-width: 1380px;
+    }
+
+    .aboutusdesc_baner {
+        padding: 40px 35px;
+        gap: 35px;
+        border-radius: 25px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        padding: 20px 35px 20px 20px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 36px;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 19px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 17px;
+        line-height: 2;
+    }
+
+    .aboutusdesc-left-baner {
+        height: 350px;
+    }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .aboutusdessc_page {
+        padding: 35px 25px;
+    }
+
+    .aboutusdesc-container {
+        max-width: 1050px;
+    }
+
+    .aboutusdesc_baner {
+        padding: 25px 18px;
+        gap: 18px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        width: 55%;
+        padding: 12px 18px 12px 8px;
+    }
+
+    .aboutusdesc-left-baner {
+        width: 45%;
+        height: 280px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 28px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+}
+
+/* =========================================
+   SMALL LAPTOP / TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .aboutusdessc_page {
+        min-height: auto;
+        padding: 30px 18px;
+    }
+
+    .aboutusdesc_hero {
+        min-height: auto;
+    }
+
+    .aboutusdesc-container {
+        max-width: 750px;
+    }
+
+    .aboutusdesc_baner {
+        gap: 12px;
+        padding: 20px 12px;
+        border-radius: 18px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        width: 55%;
+        padding: 12px 12px 12px 5px;
+    }
+
+    .aboutusdesc-left-baner {
+        width: 45%;
+        height: 250px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 24px;
+        line-height: 1.6;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 14px;
+        gap: 8px;
+    }
+
+    .aboutusdesc-rigth-baner h2::before,
+    .aboutusdesc-rigth-baner h2::after {
+        width: 28px;
+    }
+
+    .aboutusdesc-rigth-info {
+        gap: 10px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+}
+
+/* =========================================
+   MOBILE / TABLET PORTRAIT
+========================================= */
+
+@media (max-width: 768px) {
+
+    .aboutusdessc_page {
+        min-height: auto;
+        padding: 25px 15px;
+    }
+
+    .aboutusdesc_hero {
+        min-height: auto;
+        height: auto;
+    }
+
+    .aboutusdesc-container {
+        max-width: 600px;
+    }
+
+    .aboutusdesc_baner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0;
+        border-radius: 18px;
+    }
+
+    /* Image First */
+
+    .aboutusdesc-left-baner {
+        order: -1;
+        width: 100%;
+        height: 270px;
+        flex-shrink: 0;
+        border-radius: 0;
+    }
+
+    .aboutusdesc-left-baner img {
+        clip-path: none;
+        object-position: center 25%;
+    }
+
+    /* Content */
+
+    .aboutusdesc-rigth-baner {
+        width: 100%;
+        padding: 26px 23px 30px;
+        text-align: right;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 14px;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .aboutusdesc-rigth-baner h2::before,
+    .aboutusdesc-rigth-baner h2::after {
+        width: 35px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 25px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+        padding-bottom: 5px;
+    }
+
+    .aboutusdesc-rigth-info {
+        gap: 11px;
+    }
+
+    .aboutusdesc-line {
+        width: 3px;
+    }
+
+    .aboutusdesc-details {
+        gap: 11px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 14px;
+        line-height: 1.9;
+        padding-right: 17px;
+    }
+
+    .aboutusdesc-details p::before {
+        width: 8px;
+        height: 8px;
+        top: 9px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .aboutusdessc_page {
+        padding: 20px 12px;
+    }
+
+    .aboutusdesc-container {
+        max-width: 100%;
+    }
+
+    .aboutusdesc_baner {
+        border-radius: 15px;
+    }
+
+    .aboutusdesc-left-baner {
+        height: 225px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        padding: 21px 17px 24px;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .aboutusdesc-rigth-baner h2::before,
+    .aboutusdesc-rigth-baner h2::after {
+        width: 25px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .aboutusdesc-rigth-info {
+        gap: 9px;
+    }
+
+    .aboutusdesc-details {
+        gap: 9px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 13px;
+        line-height: 1.85;
+        padding-right: 15px;
+    }
+
+    .aboutusdesc-details p::before {
+        right: -0.35rem;
+        width: 7px;
+        height: 7px;
+        top: 8px;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .aboutusdessc_page {
+        padding: 15px 9px;
+    }
+
+    .aboutusdesc-left-baner {
+        height: 190px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        padding: 18px 14px 21px;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .aboutusdesc-rigth-baner h2::before,
+    .aboutusdesc-rigth-baner h2::after {
+        width: 19px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 20px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 12px;
+        line-height: 1.9;
+    }
+}
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media (max-width: 320px) {
+
+    .aboutusdessc_page {
+        padding: 12px 7px;
+    }
+
+    .aboutusdesc-left-baner {
+        height: 170px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        padding: 16px 12px 18px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 18px;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 10px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .aboutusdessc_page {
+        padding: 22px 18px;
+    }
+
+    .aboutusdesc_baner {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .aboutusdesc-left-baner {
+        order: 0;
+        width: 42%;
+        height: 220px;
+        border-radius: 14px;
+    }
+
+    .aboutusdesc-left-baner img {
+        clip-path: none;
+    }
+
+    .aboutusdesc-rigth-baner {
+        width: 58%;
+        padding: 10px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 21px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .aboutusdesc-left-baner img {
+        transition: none;
+    }
+
+    .aboutusdesc-left-baner:hover img {
+        transform: none;
+    }
+}

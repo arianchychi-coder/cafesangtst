@@ -1,0 +1,578 @@
+/* ================================
+   PRODUCTS PAGE - BASE STYLES
+================================ */
+
+.products-page {
+    min-height: 100vh;
+    height: auto;
+    width: 100%;
+    overflow-x: clip;
+}
+
+.products-mid {
+    display: flex;
+    align-items: flex-start;
+    background: white;
+    margin-bottom: 2rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.products-products {
+    width: 100%;
+    min-width: 0;
+    padding: 1rem 2rem;
+    box-sizing: border-box;
+}
+
+.products-product-top-filter {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.products-product-top-filter-icon {
+    background: whitesmoke;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.products-products-box {
+    min-height: 100vh;
+    height: auto;
+    margin-top: 3rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.sort-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    direction: rtl;
+    position: relative;
+    min-width: 0;
+}
+
+.sort-label {
+    font-size: 14px;
+    color: #777;
+    white-space: nowrap;
+}
+
+.sort-wrapper {
+    position: relative;
+    width: 190px;
+    max-width: 100%;
+    z-index: 20;
+}
+
+.sort-trigger {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    color: #333;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.sort-trigger:hover,
+.sort-trigger.active {
+    border-color: #c5a044;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+
+.sort-arrow {
+    font-size: 17px;
+    transition: transform .25s ease;
+}
+
+.sort-arrow.rotate {
+    transform: rotate(180deg);
+}
+
+.sort-options {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 100%;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.10);
+    animation: dropdownShow .2s ease;
+    z-index: 22;
+    box-sizing: border-box;
+}
+
+.sort-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 12px;
+    font-size: 13px;
+    color: #555;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.sort-option:hover {
+    background: #f8f5ed;
+    color: #a78024;
+}
+
+.sort-option.selected {
+    background: #f8f5ed;
+    color: #a78024;
+    font-weight: 600;
+}
+
+.sort-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 21;
+}
+
+@keyframes dropdownShow {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.products-boxs {
+    display: grid;
+    justify-content: center;
+    align-items: stretch;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    min-width: 0;
+}
+
+.products-box {
+    background: white;
+    min-width: 0;
+    min-height: 25rem;
+    height: auto;
+    border-radius: .8rem;
+    cursor: pointer;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.products-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 21px 30px rgba(0, 0, 0, .1);
+}
+
+.products-box img {
+    display: block;
+    height: 15rem;
+    width: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-top-left-radius: .8rem;
+    border-top-right-radius: .8rem;
+}
+
+.products-box p {
+    color: gray;
+    font-size: 1.1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.products-box span {
+    color: black;
+    font-size: 1.15rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ================================
+   PRODUCTS SECTION MOTION
+================================ */
+
+.products-mid > * {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.products-mid.products-is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.products-mid > :first-child {
+    transition-delay: 0.1s;
+}
+
+.products-products {
+    transition-delay: 0.25s;
+}
+
+.products-product-top-filter {
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.products-box {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.products-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+.products-box img {
+    transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+}
+
+.products-box:hover img {
+    transform: scale(1.04);
+}
+
+/* ================================
+   RESPONSIVE LAYOUT
+================================ */
+
+/* Wide desktops and laptops */
+@media (min-width: 1600px) {
+    .products-products {
+        padding-inline: clamp(2rem, 3vw, 4rem);
+    }
+
+    .products-boxs {
+        gap: clamp(25px, 1.8vw, 36px);
+    }
+
+    .products-box {
+        min-height: 27rem;
+    }
+
+    .products-box img {
+        height: clamp(15rem, 17vw, 20rem);
+    }
+}
+
+/* Small desktop / laptop */
+@media (max-width: 1200px) {
+    .products-mid > :first-child {
+        flex: 0 0 250px;
+        max-width: 250px;
+        min-width: 0;
+    }
+
+    .products-products {
+        padding: 1rem 1.25rem;
+    }
+
+    .products-boxs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .products-box {
+        min-height: 23rem;
+    }
+
+    .products-box img {
+        height: 13rem;
+    }
+}
+
+/* Tablet landscape / compact laptop */
+@media (max-width: 992px) {
+    .products-mid {
+        flex-wrap: wrap;
+        gap: 1.25rem;
+    }
+
+    .products-mid > :first-child {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .products-products {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 1rem 1.25rem;
+    }
+
+    .products-products > div:first-child {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .products-boxs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .products-products-box {
+        margin-top: 2rem;
+    }
+}
+
+/* Tablet portrait */
+@media (max-width: 768px) {
+    .products-mid {
+        margin-bottom: 1.5rem;
+    }
+
+    .products-products {
+        padding: 1rem;
+    }
+
+    .products-products > div:first-child {
+        align-items: flex-start !important;
+    }
+
+    .products-products > div:first-child > h3 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .products-product-top-filter {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .products-product-top-filter > h3 {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .sort-wrapper {
+        width: 170px;
+    }
+
+    .products-boxs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .products-box {
+        min-height: 22rem;
+    }
+
+    .products-box img {
+        height: 12rem;
+    }
+
+    .products-box h3 {
+        font-size: 1rem;
+    }
+
+    .products-box p,
+    .products-box span {
+        font-size: 1rem;
+    }
+
+    .products-products-box {
+        margin-top: 1.5rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+    .products-products {
+        padding: .75rem;
+    }
+
+    .products-products > div:first-child {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 12px;
+    }
+
+    .products-products > div:first-child > h3 {
+        font-size: .95rem;
+    }
+
+    .products-product-top-filter {
+        width: 100%;
+        justify-content: space-between;
+        gap: 7px;
+    }
+
+    .products-product-top-filter > h3 {
+        font-size: .9rem;
+    }
+
+    .sort-dropdown {
+        flex: 1 1 auto;
+        gap: 6px;
+    }
+
+    .sort-wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sort-trigger {
+        min-height: 40px;
+        padding-inline: 10px;
+        font-size: 12px;
+    }
+
+    .sort-options {
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+
+    .products-product-top-filter-icon {
+        width: 2.25rem;
+        height: 2.25rem;
+        flex-basis: 2.25rem;
+    }
+
+    .products-products-box {
+        margin-top: 1.25rem;
+        min-height: 0;
+    }
+
+    .products-boxs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .products-box {
+        min-height: 0;
+        border-radius: .65rem;
+    }
+
+    .products-box img {
+        height: clamp(105px, 34vw, 155px);
+        border-radius: .65rem .65rem 0 0;
+    }
+
+    .products-box > div {
+        padding: .65rem !important;
+        line-height: 1.8 !important;
+    }
+
+    .products-box h3 {
+        font-size: .85rem;
+        line-height: 1.7;
+        margin: 0 0 .25rem;
+    }
+
+    .products-box p,
+    .products-box span {
+        font-size: .78rem;
+        line-height: 1.8;
+        margin: .15rem 0;
+    }
+
+    .no-products {
+        padding: 1.5rem .75rem;
+        text-align: center;
+    }
+}
+
+/* Very narrow / older phones */
+@media (max-width: 360px) {
+    .products-products {
+        padding-inline: .55rem;
+    }
+
+    .products-product-top-filter {
+        gap: 5px;
+    }
+
+    .products-product-top-filter > h3 {
+        font-size: .8rem;
+    }
+
+    .sort-trigger {
+        padding-inline: 7px;
+        font-size: 11px;
+    }
+
+    .products-product-top-filter-icon {
+        width: 2rem;
+        height: 2rem;
+        flex-basis: 2rem;
+    }
+
+    .products-boxs {
+        gap: 8px;
+    }
+
+    .products-box img {
+        height: 105px;
+    }
+
+    .products-box h3 {
+        font-size: .78rem;
+    }
+
+    .products-box p,
+    .products-box span {
+        font-size: .72rem;
+    }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+    .products-page,
+    .products-products-box {
+        height: auto;
+        min-height: 0;
+    }
+
+    .products-box img {
+        height: 10rem;
+    }
+}
+
+/* Touch devices: avoid hover-only movement */
+@media (hover: none) and (pointer: coarse) {
+    .products-box:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .products-box:hover img {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .products-mid,
+    .products-mid *,
+    .products-mid *::before,
+    .products-mid *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .products-mid > * {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

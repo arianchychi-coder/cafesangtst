@@ -1,0 +1,591 @@
+
+.aboutus_page {
+    width: 100%;
+    height: auto;
+    padding-top: 5rem;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.aboutus-hero {
+    width: 100%;
+    min-height: 380px;
+    background: #F7F3EB;
+    padding: 35px 3%;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.aboutus-info {
+    width: 100%;
+    max-width: 1450px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 45px);
+
+    direction: rtl;
+}
+
+/* RIGHT CONTENT */
+
+.aboutus-right-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 0;
+    width: 100%;
+    text-align: right;
+}
+
+.aboutus-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.aboutus-small-title {
+    color: #A66B42;
+    font-size: clamp(12px, 1.1vw, 15px);
+    font-weight: 700;
+    position: relative;
+    padding: 0 1.5rem;
+    right: 3rem;
+}
+
+.aboutus-small-title::before,
+.aboutus-small-title::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: clamp(20px, 3vw, 45px);
+    height: 2px;
+    background: #D5A45B;
+}
+
+.aboutus-small-title::before {
+    right: 100%;
+}
+
+.aboutus-small-title::after {
+    left: 100%;
+}
+
+.aboutus-heading h2 {
+    font-size: clamp(23px, 3vw, 40px);
+    font-weight: 900;
+    color: #201C19;
+    line-height: 1.5;
+    margin: 8px 0 0;
+    overflow-wrap: anywhere;
+}
+
+/* DESCRIPTION */
+
+.aboutus-description {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.aboutus-blue-line {
+    width: 4px;
+    min-width: 4px;
+    background: #C79A55;
+    border-radius: 5px;
+    align-self: stretch;
+}
+
+.aboutus-description p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(12px, 1.05vw, 14px);
+    line-height: 2;
+    font-weight: 500;
+    color: #38332F;
+    text-align: justify;
+    overflow-wrap: anywhere;
+}
+
+/* STATS */
+
+.aboutus-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.aboutus-stat-card {
+    min-width: 0;
+    min-height: 65px;
+    background: #EEE4D5;
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1vw, 15px);
+
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.aboutus-stat-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.aboutus-stat-card strong {
+    font-size: clamp(11px, 1.1vw, 15px);
+    font-weight: 900;
+    color: #29231F;
+    overflow-wrap: anywhere;
+}
+
+.aboutus-stat-card span {
+    font-size: clamp(9px, 0.85vw, 11px);
+    font-weight: 600;
+    color: #51483F;
+    overflow-wrap: anywhere;
+}
+
+.stat-icon {
+    font-size: clamp(18px, 2vw, 25px);
+    color: #B88743;
+    flex-shrink: 0;
+}
+
+/* IMAGE */
+
+.aboutus-left-info {
+    width: 100%;
+    height: clamp(230px, 28vw, 380px);
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 45px 15px 45px 15px;
+
+    clip-path: polygon(
+        9% 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 28%
+    );
+}
+
+.aboutus-left-info img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =========================
+   ABOUT US MOTION
+========================= */
+
+.aboutus-heading,
+.aboutus-description,
+.aboutus-stat-card,
+.aboutus-left-info {
+    opacity: 0;
+}
+
+/* Heading Animation */
+
+.aboutus-heading {
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+.aboutus-hero.is-visible .aboutus-heading {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Description Animation */
+
+.aboutus-description {
+    transform: translateY(25px);
+    transition:
+        opacity 0.9s ease 0.2s,
+        transform 0.9s cubic-bezier(.2,.8,.2,1) 0.2s;
+}
+
+.aboutus-hero.is-visible .aboutus-description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Blue Line Animation */
+
+.aboutus-blue-line {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1) 0.5s;
+}
+
+.aboutus-hero.is-visible .aboutus-blue-line {
+    transform: scaleY(1);
+}
+
+/* Stats Animation */
+
+.aboutus-stat-card {
+    transform: translateY(25px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.3s ease;
+}
+
+.aboutus-hero.is-visible .aboutus-stat-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.aboutus-hero.is-visible .aboutus-stat-card:nth-child(1) {
+    transition-delay: 0.35s;
+}
+
+.aboutus-hero.is-visible .aboutus-stat-card:nth-child(2) {
+    transition-delay: 0.48s;
+}
+
+.aboutus-hero.is-visible .aboutus-stat-card:nth-child(3) {
+    transition-delay: 0.61s;
+}
+
+.aboutus-hero.is-visible .aboutus-stat-card:nth-child(4) {
+    transition-delay: 0.74s;
+}
+
+/* Image Reveal */
+
+.aboutus-left-info {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(35px) scale(1.04);
+
+    transition:
+        opacity 1s ease 0.15s,
+        transform 1.3s cubic-bezier(.2,.8,.2,1) 0.15s,
+        clip-path 1.2s cubic-bezier(.2,.8,.2,1) 0.15s;
+}
+
+.aboutus-hero.is-visible .aboutus-left-info {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0) scale(1);
+}
+
+/* Image Slow Zoom */
+
+.aboutus-left-info img {
+    transition: transform 6s cubic-bezier(.2,.8,.2,1);
+    will-change: transform;
+}
+
+.aboutus-hero.is-visible .aboutus-left-info img {
+    transform: scale(1.06);
+}
+
+/* Stat Card Hover */
+
+.aboutus-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   LARGE TABLETS
+========================= */
+
+@media (max-width: 1100px) {
+
+    .aboutus-hero {
+        padding: 35px 4%;
+    }
+
+    .aboutus-info {
+        gap: 25px;
+    }
+
+    .aboutus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 65px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 14px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 11px;
+    }
+
+    .aboutus-left-info {
+        height: 320px;
+    }
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 768px) {
+
+    .aboutus_page {
+        padding-top: 4rem;
+    }
+
+    .aboutus-hero {
+        padding: 35px 5%;
+        min-height: auto;
+    }
+
+    .aboutus-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .aboutus-left-info {
+        grid-row: 1;
+        width: 100%;
+        height: clamp(230px, 45vw, 340px);
+        border-radius: 35px 12px 35px 12px;
+    }
+
+    .aboutus-right-info {
+        grid-row: 2;
+        gap: 18px;
+    }
+
+    .aboutus-heading {
+        width: 100%;
+    }
+
+    .aboutus-heading h2 {
+        font-size: clamp(25px, 5vw, 35px);
+    }
+
+    .aboutus-small-title {
+        right: 2rem;
+    }
+
+    .aboutus-description p {
+        font-size: 14px;
+        line-height: 2.1;
+    }
+
+    .aboutus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 75px;
+        gap: 12px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 14px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-icon {
+        font-size: 23px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .aboutus_page {
+        padding-top: 3.5rem;
+    }
+
+    .aboutus-hero {
+        padding: 25px 16px;
+    }
+
+    .aboutus-info {
+        gap: 23px;
+    }
+
+    .aboutus-left-info {
+        height: 230px;
+        border-radius: 25px 10px 25px 10px;
+    }
+
+    .aboutus-right-info {
+        gap: 15px;
+    }
+
+    .aboutus-heading h2 {
+        font-size: 25px;
+        line-height: 1.7;
+    }
+
+    .aboutus-small-title {
+        font-size: 12px;
+        right: 1rem;
+        padding: 0 1rem;
+    }
+
+    .aboutus-small-title::before,
+    .aboutus-small-title::after {
+        width: 22px;
+    }
+
+    .aboutus-description {
+        gap: 9px;
+    }
+
+    .aboutus-description p {
+        font-size: 12px;
+        line-height: 2.2;
+        text-align: right;
+    }
+
+    .aboutus-blue-line {
+        width: 3px;
+        min-width: 3px;
+    }
+
+    .aboutus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 8px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 68px;
+        padding: 8px 5px;
+        gap: 7px;
+        border-radius: 10px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 12px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .stat-icon {
+        font-size: 19px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .aboutus-hero {
+        padding: 20px 12px;
+    }
+
+    .aboutus-left-info {
+        height: 195px;
+    }
+
+    .aboutus-heading h2 {
+        font-size: 22px;
+    }
+
+    .aboutus-description p {
+        font-size: 11px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 62px;
+        gap: 5px;
+        padding: 6px 4px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 11px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 8px;
+    }
+
+    .stat-icon {
+        font-size: 17px;
+    }
+}
+
+/* =========================
+   LARGE SCREENS
+========================= */
+
+@media (min-width: 1600px) {
+
+    .aboutus-hero {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .aboutus-info {
+        max-width: 1550px;
+        gap: 55px;
+    }
+
+    .aboutus-left-info {
+        height: 400px;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .aboutus-hero *,
+    .aboutus-hero *::before,
+    .aboutus-hero *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .aboutus-heading,
+    .aboutus-description,
+    .aboutus-stat-card,
+    .aboutus-left-info {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+
+    .aboutus-blue-line {
+        transform: none !important;
+    }
+}

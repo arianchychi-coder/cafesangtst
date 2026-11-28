@@ -1,0 +1,771 @@
+
+/* ==========================================
+   CAFE MADAN
+   MINING HOLDING SECTION
+   FULL RESPONSIVE PREMIUM DESIGN
+========================================== */
+
+.cm-holding-section {
+    --mh-dark: #211914;
+    --mh-darkest: #17110e;
+    --mh-brown: #38271e;
+    --mh-gold: #e0a53a;
+    --mh-gold-light: #f0c060;
+    --mh-cream: #f6f2e9;
+
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+
+    width: calc(100% - 32px);
+    max-width: 1180px;
+    min-height: 205px;
+
+    margin: 38px auto;
+    padding: 0;
+
+    overflow: hidden;
+    direction: ltr;
+
+    background:
+        radial-gradient(
+            ellipse at 5% 100%,
+            rgba(199, 90, 62, 0.12),
+            transparent 42%
+        ),
+        linear-gradient(
+            115deg,
+            #19130f 0%,
+            #292019 55%,
+            #35251d 100%
+        );
+
+    border: 1px solid rgba(224, 165, 58, 0.2);
+    border-radius: 17px;
+
+    box-shadow:
+        0 12px 35px rgba(26, 21, 18, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.055);
+
+    inset: auto;
+    bottom: auto;
+    top: auto;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    transition:
+        box-shadow 0.5s ease,
+        border-color 0.5s ease;
+}
+
+/* TYPOGRAPHY */
+
+.cm-holding-section,
+.cm-holding-section * {
+    box-sizing: border-box;
+    font-family: "Vazirmatn", sans-serif;
+}
+
+/* ==========================================
+   BACKGROUND PATTERN
+========================================== */
+
+.cm-holding-section__pattern {
+    position: absolute;
+    z-index: 1;
+
+    left: -65px;
+    bottom: -125px;
+
+    width: 340px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-radial-gradient(
+            ellipse at 22% 78%,
+            transparent 0 12px,
+            rgba(224, 165, 58, 0.12) 13px,
+            transparent 14px 25px
+        );
+
+    opacity: 0;
+    transform: translate(-15px, 15px);
+
+    transition:
+        opacity 1.2s ease 0.5s,
+        transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+
+    pointer-events: none;
+}
+
+.cm-holding-section.is-visible
+.cm-holding-section__pattern {
+    opacity: 0.85;
+    transform: translate(0, 0);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.cm-holding-section__content {
+    position: relative;
+    z-index: 3;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: clamp(20px, 3vw, 35px) clamp(15px, 3.5vw, 42px);
+
+    direction: rtl;
+    text-align: center;
+}
+
+.cm-holding-section__copy {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+
+    opacity: 0;
+    transform: translateY(24px);
+
+    transition:
+        opacity 0.9s ease 0.12s,
+        transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s;
+}
+
+.cm-holding-section.is-visible
+.cm-holding-section__copy {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   EYEBROW
+========================================== */
+
+.cm-holding-section__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-bottom: 9px;
+
+    color: var(--mh-gold);
+
+    font-size: clamp(10px, 1vw, 12px);
+    font-weight: 500;
+    letter-spacing: 0.15px;
+}
+
+.cm-holding-section__eyebrow-line {
+    display: inline-block;
+
+    width: clamp(15px, 2vw, 23px);
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--mh-gold)
+    );
+
+    transform-origin: right;
+    transform: scaleX(0);
+
+    transition: transform 0.8s ease 0.65s;
+}
+
+.cm-holding-section.is-visible
+.cm-holding-section__eyebrow-line {
+    transform: scaleX(1);
+}
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.cm-holding-section__title {
+    margin: 0;
+
+    color: var(--mh-cream);
+
+    font-size: clamp(22px, 2.7vw, 34px);
+    font-weight: 800;
+    line-height: 1.7;
+    letter-spacing: -0.8px;
+
+    overflow-wrap: anywhere;
+}
+
+.cm-holding-section__title span {
+    position: relative;
+    display: inline-block;
+
+    color: var(--mh-gold-light);
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.cm-holding-section__description {
+    width: 100%;
+    max-width: 450px;
+
+    margin: 7px auto 0;
+
+    color: rgba(246, 242, 233, 0.83);
+
+    font-size: clamp(11px, 1.1vw, 13px);
+    font-weight: 400;
+    line-height: 2.2;
+
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   BOTTOM LINE
+========================================== */
+
+.cm-holding-section__bottom-line {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 15px;
+}
+
+.cm-holding-section__bottom-line span {
+    display: block;
+
+    width: 42px;
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: var(--mh-gold);
+
+    transform: scaleX(0);
+    transform-origin: center;
+
+    transition: transform 0.8s ease 0.65s;
+}
+
+.cm-holding-section.is-visible
+.cm-holding-section__bottom-line span {
+    transform: scaleX(1);
+}
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.cm-holding-section__visual {
+    position: relative;
+    z-index: 2;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+    min-height: 205px;
+
+    overflow: hidden;
+
+    clip-path: polygon(
+        17% 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.cm-holding-section__image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 48%;
+
+    opacity: 0;
+    transform: scale(1.16);
+
+    filter: saturate(0.82) contrast(1.08);
+
+    transition:
+        opacity 1.1s ease 0.1s,
+        transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+        filter 1s ease;
+}
+
+.cm-holding-section.is-visible
+.cm-holding-section__image {
+    opacity: 1;
+    transform: scale(1);
+    filter: saturate(1) contrast(1.08);
+}
+
+/* IMAGE SHADE */
+
+.cm-holding-section__image-shade {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(27, 19, 14, 0.22),
+            transparent 48%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(20, 14, 10, 0.12),
+            transparent 60%
+        );
+
+    opacity: 0.8;
+
+    transition: opacity 0.8s ease;
+
+    pointer-events: none;
+}
+
+.cm-holding-section:hover
+.cm-holding-section__image-shade {
+    opacity: 0.35;
+}
+
+/* IMAGE LIGHT */
+
+.cm-holding-section__image-glow {
+    position: absolute;
+    inset: -20%;
+
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255, 230, 180, 0.13) 50%,
+        transparent 65%
+    );
+
+    transform: translateX(-110%);
+
+    transition:
+        transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    pointer-events: none;
+}
+
+.cm-holding-section:hover
+.cm-holding-section__image-glow {
+    transform: translateX(110%);
+}
+
+/* ==========================================
+   GOLD DIVIDER
+========================================== */
+
+.cm-holding-section__divider {
+    position: absolute;
+    z-index: 5;
+
+    top: -12%;
+    bottom: -12%;
+    left: 57.7%;
+
+    width: 2px;
+
+    transform: rotate(23deg);
+    transform-origin: center;
+
+    background: rgba(224, 165, 58, 0.13);
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.cm-holding-section__divider span {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        var(--mh-gold) 20%,
+        var(--mh-gold-light) 50%,
+        var(--mh-gold) 80%,
+        transparent
+    );
+
+    transform: scaleY(0);
+    transform-origin: top;
+
+    transition:
+        transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s;
+}
+
+.cm-holding-section.is-visible
+.cm-holding-section__divider span {
+    transform: scaleY(1);
+}
+
+/* ==========================================
+   INNER BORDER
+========================================== */
+
+.cm-holding-section__inner-border {
+    position: absolute;
+    z-index: 6;
+
+    inset: 7px;
+
+    border: 1px solid rgba(255, 255, 255, 0.045);
+    border-radius: 11px;
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   HOVER
+========================================== */
+
+.cm-holding-section:hover {
+    border-color: rgba(224, 165, 58, 0.4);
+
+    box-shadow:
+        0 18px 45px rgba(26, 21, 18, 0.2),
+        0 0 24px rgba(224, 165, 58, 0.045);
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1500px) {
+
+    .cm-holding-section {
+        max-width: 1280px;
+        min-height: 230px;
+    }
+
+    .cm-holding-section__visual {
+        min-height: 230px;
+    }
+
+    .cm-holding-section__content {
+        padding: 35px 50px;
+    }
+}
+
+/* ==========================================
+   LAPTOP
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .cm-holding-section {
+        width: calc(100% - 40px);
+        min-height: 200px;
+    }
+
+    .cm-holding-section__content {
+        padding: 22px 25px;
+    }
+
+    .cm-holding-section__visual {
+        min-height: 200px;
+    }
+
+    .cm-holding-section__title {
+        font-size: clamp(22px, 3vw, 29px);
+    }
+
+    .cm-holding-section__description {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 768px) {
+
+    .cm-holding-section {
+        grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+
+        width: calc(100% - 30px);
+
+        min-height: 185px;
+
+        margin: 28px auto;
+        border-radius: 14px;
+    }
+
+    .cm-holding-section__content {
+        padding: 18px 20px;
+    }
+
+    .cm-holding-section__visual {
+        min-height: 185px;
+    }
+
+    .cm-holding-section__title {
+        font-size: clamp(20px, 3.5vw, 25px);
+        line-height: 1.7;
+    }
+
+    .cm-holding-section__description {
+        font-size: 11px;
+        line-height: 2;
+    }
+
+    .cm-holding-section__eyebrow {
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .cm-holding-section__divider {
+        left: 56.5%;
+    }
+
+    .cm-holding-section__pattern {
+        width: 250px;
+        height: 210px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 520px) {
+
+    .cm-holding-section {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 155px auto;
+
+        width: calc(100% - 24px);
+
+        min-height: auto;
+
+        margin: 24px auto;
+        border-radius: 13px;
+    }
+
+    /* Image on top */
+
+    .cm-holding-section__visual {
+        grid-column: 1;
+        grid-row: 1;
+
+        min-height: 155px;
+        height: 155px;
+
+        clip-path: none;
+    }
+
+    /* Content below image */
+
+    .cm-holding-section__content {
+        grid-column: 1;
+        grid-row: 2;
+
+        padding: 22px 17px 19px;
+    }
+
+    .cm-holding-section__copy {
+        max-width: 100%;
+    }
+
+    .cm-holding-section__title {
+        font-size: clamp(21px, 6vw, 25px);
+        line-height: 1.8;
+        letter-spacing: -0.5px;
+    }
+
+    .cm-holding-section__description {
+        max-width: 100%;
+        font-size: 11px;
+        line-height: 2.1;
+    }
+
+    .cm-holding-section__eyebrow {
+        margin-bottom: 5px;
+        font-size: 10px;
+    }
+
+    .cm-holding-section__eyebrow-line {
+        width: 17px;
+    }
+
+    .cm-holding-section__bottom-line {
+        margin-top: 10px;
+    }
+
+    /* Horizontal gold divider */
+
+    .cm-holding-section__divider {
+        top: 154px;
+        bottom: auto;
+
+        left: 0;
+        right: 0;
+
+        width: auto;
+        height: 1px;
+
+        transform: none;
+    }
+
+    .cm-holding-section__divider span {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+
+    .cm-holding-section.is-visible
+    .cm-holding-section__divider span {
+        transform: scaleX(1);
+    }
+
+    .cm-holding-section__pattern {
+        width: 190px;
+        height: 140px;
+
+        left: -50px;
+        bottom: -55px;
+    }
+
+    .cm-holding-section__inner-border {
+        inset: 5px;
+        border-radius: 9px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .cm-holding-section {
+        width: calc(100% - 20px);
+
+        grid-template-rows: 135px auto;
+
+        margin: 20px auto;
+    }
+
+    .cm-holding-section__visual {
+        min-height: 135px;
+        height: 135px;
+    }
+
+    .cm-holding-section__content {
+        padding: 17px 12px;
+    }
+
+    .cm-holding-section__title {
+        font-size: 20px;
+    }
+
+    .cm-holding-section__description {
+        font-size: 10px;
+        line-height: 2;
+    }
+
+    .cm-holding-section__eyebrow {
+        font-size: 9px;
+        gap: 6px;
+    }
+
+    .cm-holding-section__divider {
+        top: 134px;
+    }
+
+    .cm-holding-section__bottom-line {
+        margin-top: 8px;
+    }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 320px) {
+
+    .cm-holding-section {
+        width: calc(100% - 16px);
+        grid-template-rows: 120px auto;
+    }
+
+    .cm-holding-section__visual {
+        min-height: 120px;
+        height: 120px;
+    }
+
+    .cm-holding-section__content {
+        padding: 15px 10px;
+    }
+
+    .cm-holding-section__title {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .cm-holding-section__description {
+        font-size: 9px;
+    }
+
+    .cm-holding-section__divider {
+        top: 119px;
+    }
+
+    .cm-holding-section__pattern {
+        width: 140px;
+        height: 110px;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cm-holding-section,
+    .cm-holding-section *,
+    .cm-holding-section *::before,
+    .cm-holding-section *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .cm-holding-section__copy,
+    .cm-holding-section__image,
+    .cm-holding-section__pattern,
+    .cm-holding-section__eyebrow-line,
+    .cm-holding-section__bottom-line span,
+    .cm-holding-section__divider span {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
